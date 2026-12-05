@@ -1,0 +1,20 @@
+flowchart TD
+    scope["Confirm the approved scope in the owning project"] --> waves{"Can work be split into independent shards?"}
+    waves -->|Yes| manifest["Pin input revision, worker roles, path bounds and acceptance checks"]
+    manifest --> quota["Check provider headroom and host capacity"]
+    quota --> admit{"Within the approved budget?"}
+    admit -->|No| stop["Stop new starts and reconcile active work"]
+    stop --> resolved{"Cause resolved and budget available?"}
+    resolved -->|Yes| quota
+    resolved -->|No| report["Return the verified result or blocker to the hub"]
+    admit -->|Yes| dispatch["Use Luna for bounded shards and isolate writers"]
+    dispatch --> verify["Check native returns, coverage, scope and changed paths"]
+    verify --> integrate["Resolve exceptions and verify the combined result"]
+    waves -->|No| integrate
+    integrate --> review{"Material design, policy or ambiguity?"}
+    review -->|Yes| neon["Ask Neon for a focused decision"]
+    neon --> integrate
+    review -->|No| close{"Approved delivery or PR action remains?"}
+    close -->|Yes| deliver["Verify current evidence and own delivery or required PR watches"]
+    deliver --> report
+    close -->|No| report

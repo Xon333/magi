@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+command_path=$0
+case "$command_path" in
+  /*) ;;
+  *) command_path="$(pwd -P)/$command_path" ;;
+esac
+hops=0
+while [ -L "$command_path" ]; do
+  if [ "$hops" -ge 40 ]; then
+    printf '%s\n' 'magi: too many symbolic links' >&2
+    exit 1
+  fi
+  hops=$((hops + 1))
+  target=$(readlink "$command_path")
+  case "$target" in
+    /*) command_path=$target ;;
+    *) command_path="$(dirname -- "$command_path")/$target" ;;
+  esac
+done
+kit_dir=$(CDPATH='' cd -P -- "$(dirname -- "$command_path")/.." && pwd -P)
+
+usage() {
+  printf '%s\n' \
+    'Usage: magi pin | quota [OPTIONS] | route {hub|neon|sol|luna|codex}' \
+    '  pin, checkpin   Run the synthetic Checkpin demo' \
+    '  route, graph    Print a static Mermaid example'
+}
+
+case "${1:-}" in
+  pin|checkpin)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    cd "$kit_dir"
+    GOWORK=off GOTOOLCHAIN=local exec go run ./checkpin/cmd/example
+    ;;
+  route|graph)
+    [ "$#" -eq 2 ] || { usage >&2; exit 2; }
+    case "$2" in
+      hub|neon|sol|luna|codex) exec cat "$kit_dir/graphs/$2.mmd" ;;
+      *) usage >&2; exit 2 ;;
+    esac
+    ;;
+  quota)
+    shift
+    exec bun --no-install "$kit_dir/quota/cli.ts" "$@"
+    ;;
+  ""|-h|--help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

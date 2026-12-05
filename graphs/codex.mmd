@@ -1,0 +1,19 @@
+flowchart TD
+    brief["Confirm task, authority, project and acceptance check"] --> split{"Independent delegated work needed?"}
+    split -->|No| work["Implement in the selected checkout"]
+    split -->|Yes| route{"Same provider and inherited settings?"}
+    route -->|Yes, shared checkout is suitable| native["Use a native subagent with a bounded brief"]
+    route -->|No, or an isolated checkout is needed| delegate["Use T3 delegation with explicit supported settings"]
+    native --> returns["Collect native results and preserve pending returns"]
+    delegate --> returns
+    returns --> work
+    work --> checks{"Acceptance checks pass?"}
+    checks -->|No, recoverable| work
+    checks -->|Blocked| deliver["Report the result or blocker to the owning hub"]
+    checks -->|Yes| gate{"External action requested?"}
+    gate -->|No| deliver
+    gate -->|Yes| current["Verify current revisions, passing evidence and authority"]
+    current --> authorized{"Evidence and approval still match?"}
+    authorized -->|No| work
+    authorized -->|Yes| action["Perform the approved action and verify delivery"]
+    action --> deliver

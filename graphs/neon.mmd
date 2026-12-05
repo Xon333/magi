@@ -1,0 +1,17 @@
+flowchart TD
+    intake["Read owner request in the owning hub"] --> decision{"Can the hub decide from current evidence?"}
+    decision -->|Yes| decide["Record the decision and acceptance check"]
+    decision -->|No| question["Send one scoped question or request for evidence"]
+    question --> received{"Still current when the answer arrives?"}
+    received -->|No| intake
+    received -->|Yes| decide
+    decide --> action{"Needs execution?"}
+    action -->|Yes| handoff["Pass scope, acceptance and source reference to the worker"]
+    handoff --> proof["Read the worker result and check against acceptance"]
+    action -->|No| deliver["Deliver decision, verified result or blocker"]
+    proof --> deliver
+    deliver --> pressure{"Hub needs rollover?"}
+    pressure -->|No| ready["Keep the hub available for intake"]
+    pressure -->|Yes| successor["Prepare and verify a successor with active decisions and watches"]
+    successor --> transfer["Transfer authority and reconcile late events"]
+    transfer --> ready

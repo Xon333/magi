@@ -1,0 +1,36 @@
+checkpin example: in-memory ledger, caller-ordered events
+
+[1] pass with approval
+  begin    example/app#41 1111111..aaaaaaa  run=r1  claimed
+  finish   run=r1  verdict=pass  approval=granted   -> final seq=1
+
+[2] stale base
+  begin    example/app#42 1111111..bbbbbbb  run=r1  claimed
+  current  example/app#42 2222222..bbbbbbb
+  finish   run=r1  verdict=pass  approval=granted   -> refused stale_base (current base 2222222)
+  begin    example/app#42 2222222..bbbbbbb  run=r2  claimed
+  finish   run=r2  verdict=pass  approval=granted   -> final seq=2
+
+[3] late verdict
+  begin    example/app#43 1111111..ccccccc  run=r1  claimed
+  current  example/app#43 2222222..ccccccc
+  begin    example/app#43 2222222..ccccccc  run=r2  claimed
+  finish   run=r2  verdict=pass(r1)  approval=granted   -> refused late_verdict (verdict for 1111111..ccccccc run=r1)
+  finish   run=r2  verdict=pass  approval=granted   -> final seq=3
+
+[4] duplicate delivery and replay
+  begin    example/app#44 1111111..ddddddd  run=r1  claimed
+  begin    example/app#44 1111111..ddddddd  run=r2  duplicate (first run=r1)
+  finish   run=r2  verdict=pass  approval=granted   -> refused duplicate_run (first run=r1)
+  finish   run=r1  verdict=pass  approval=granted   -> final seq=4
+  finish   run=r1  verdict=pass  approval=granted   -> replayed seq=4
+
+[5] rejected verdict
+  begin    example/app#45 1111111..eeeeeee  run=r1  claimed
+  finish   run=r1  verdict=fail  approval=granted   -> refused rejected_verdict (outcome fail)
+
+[6] missing approval
+  begin    example/app#46 1111111..fffffff  run=r1  claimed
+  finish   run=r1  verdict=pass  approval=none      -> refused approval_missing
+
+summary: 6 scenarios, 4 final, 5 refused, 1 replayed

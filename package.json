@@ -1,0 +1,26 @@
+{
+  "name": "@xon333/magi",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "magi": "./bin/magi"
+  },
+  "exports": {
+    "./quota": {
+      "types": "./quota/index.ts",
+      "bun": "./quota/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "bun test quota",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "undici-websocket": "npm:undici@7.30.2"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  }
+}

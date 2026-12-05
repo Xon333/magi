@@ -1,0 +1,18 @@
+flowchart TD
+    start["Pin input revision, shard plan, rubric and result format"] --> budget["Check host limits and the pinned provider's quota"]
+    budget --> admit{"Fresh quota and qualified capacity?"}
+    admit -->|No| stop["Stop new starts and reconcile active work"]
+    admit -->|Yes| dispatch["Start one bounded worker per independent shard"]
+    dispatch --> collect["Collect native terminal returns"]
+    collect --> check["Validate revision, shard coverage, result schema and evidence"]
+    check --> valid{"Complete and consistent?"}
+    valid -->|No| exceptions["Send gaps and conflicts to coordinator"]
+    valid -->|Yes| reduce["Sort by shard and finding key, then deduplicate"]
+    exceptions --> report["Report one checked summary per wave"]
+    reduce --> report
+    report --> more{"Another approved wave?"}
+    more -->|Yes| budget
+    more -->|No| done["Return evidence to the owning hub"]
+    collect -->|Throttle or host limit| stop
+    stop -->|Cause resolved and returns reconciled| budget
+    stop -->|Still blocked| done

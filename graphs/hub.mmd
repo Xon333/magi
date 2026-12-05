@@ -1,0 +1,26 @@
+flowchart TD
+    intake["Receive owner request"] --> binding["Resolve owning project from repository or task scope"]
+    binding --> known{"Project and authority confirmed?"}
+    known -->|No| clarify["Ask for the missing decision in the owning hub"]
+    clarify --> binding
+    known -->|Yes| hub["Owning Domain Hub"]
+    hub --> route{"What does the work need?"}
+    hub -->|Multi-turn project sprint| desk["Open Focus Desk in the owning project"]
+    desk --> workers["Delegate to Sol, Luna or Astra"]
+    workers -->|Pause or milestone| checkpoint["Write checkpoint on the GitHub PR or issue"]
+    checkpoint --> receipt["Send one receipt to the hub"]
+    receipt --> settled["Settle Focus Desk"]
+    route -->|Exact rule| tool["Run a deterministic tool"]
+    route -->|Design or policy call| neon["Use the Neon decision route"]
+    route -->|Independent shards| luna["Use the Luna fan-out route"]
+    route -->|Integration or waves| sol["Use the Sol coordination route"]
+    route -->|Implementation| codex["Use the Codex implementation route"]
+    tool --> verify["Verify result and delivery in the owning hub"]
+    neon --> verify
+    luna --> verify
+    sol --> verify
+    codex --> verify
+    verify --> clear{"Work, questions and returns resolved?"}
+    clear -->|No| pending["Keep the worker and its pending state"]
+    pending --> verify
+    clear -->|Yes| done["Report once and settle the worker"]

@@ -1,0 +1,44 @@
+# Checkpin
+
+Checkpin binds a request, verdict and approval to the same project, change, head
+and base. It records at most one final result per comparison.
+
+Run `magi pin` or `magi checkpin` for the synthetic demo. You can also run
+`go run ./checkpin/cmd/example` from the package root. The six scenarios cover
+an approved pass, stale base, late verdict, duplicate delivery, replay,
+rejection and missing approval. The demo uses generated data and prints the
+same output each run.
+
+## Use the ledger
+
+Import `github.com/Xon333/magi/checkpin`.
+
+1. Call `Begin(comparison, runID)` to claim the comparison. A repeat delivery
+   returns the winning request with `claimed=false`. Only the winner should
+   start the check.
+2. Call `SetCurrent(comparison)` when the subject's revisions move. If they
+   return to an unfinished comparison, use a fresh run ID. An earlier result
+   stays recorded.
+3. Call `Finish(request, verdict, approval)` with a passing verdict and granted
+   approval for that request. A replay returns the original sequence with
+   `Replayed=true`.
+
+Comparisons trim all four fields. They lowercase the project, head and base
+and preserve change case. Run IDs are opaque and must contain a non-space
+character. The zero-value ledger is ready to use.
+
+When more than one condition applies, `Finish` uses this order:
+
+1. Invalid request (`invalid_comparison`).
+2. Existing result. Matching inputs replay. Other inputs give `conflicting_final`.
+3. Missing, lost or invalidated claim (`duplicate_run`).
+4. Moved revisions (`stale_head`, then `stale_base`).
+5. Verdict key or run mismatch (`late_verdict`).
+6. Outcome other than pass (`rejected_verdict`).
+7. Missing or denied approval (`approval_missing`).
+8. Granted approval for a different key or run (`approval_mismatch`).
+
+Use `ReasonOf(err)` or `errors.Is(err, checkpin.ErrStaleBase)` to act on a refusal.
+The ledger stores its state in memory for the life of one process. Its caller
+supplies current revisions, verifies approval identity, and controls external
+effects such as merging a change.
