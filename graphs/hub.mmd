@@ -6,7 +6,7 @@ flowchart TD
     known -->|Yes| hub["Owning Domain Hub"]
     hub --> route{"What does the work need?"}
     hub -->|Multi-turn project sprint| desk["Open Focus Desk in the owning project"]
-    desk --> workers["Delegate to Sol, Luna or Astra"]
+    desk --> workers["Delegate to role-matched workers across providers"]
     workers -->|Pause or milestone| checkpoint["Write checkpoint on the GitHub PR or issue"]
     checkpoint --> receipt["Send one receipt to the hub"]
     receipt --> settled["Settle Focus Desk"]

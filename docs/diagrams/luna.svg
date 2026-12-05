@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Luna · Run independent shards</title>
+  <desc id="desc">Pin the inputs, admit workers within capacity, and verify their returns. Send gaps to the coordinator and check capacity again before another wave.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.35"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 10 5 0 9Z" fill="#c4b5fd"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="302" rx="16" fill="#0f1724" stroke="#334155" stroke-width="2"/>
+  <rect x="2" y="2" width="896" height="300" rx="15" fill="url(#dots)"/>
+  <path d="M26 61H874" stroke="#334155"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="26" y="38" fill="#f8fafc" font-size="21" font-weight="700">Luna · Run independent shards</text>
+    <text x="874" y="37" fill="#c4b5fd" font-size="13" text-anchor="end" font-family="monospace">magi route luna</text>
+
+    <g fill="none" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M282 124H319"/>
+      <path d="M580 124H617"/>
+    </g>
+    <g fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)">
+      <path d="M380 171V202"/>
+      <path d="M748 171V202"/>
+    </g>
+
+    <g transform="translate(26 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Pin the wave</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Set the revision, shard plan,</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">rubric and result format.</text>
+    </g>
+
+    <g transform="translate(324 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Admit and dispatch</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Check current quota and limits.</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">Start one worker per shard.</text>
+    </g>
+
+    <g transform="translate(622 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Check and reduce</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Check coverage and evidence.</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">Sort and deduplicate findings.</text>
+    </g>
+
+    <g transform="translate(26 206)">
+      <rect width="412" height="76" rx="10" fill="#111c2c" stroke="#334155"/>
+      <text x="16" y="22" fill="#c4b5fd" font-size="15" font-weight="700">Capacity drops or a limit is hit</text>
+      <text x="16" y="44" fill="#cbd5e1" font-size="14">Stop new starts and reconcile active work.</text>
+      <text x="16" y="62" fill="#cbd5e1" font-size="14">Check capacity again when the cause is resolved.</text>
+    </g>
+
+    <g transform="translate(462 206)">
+      <rect width="412" height="76" rx="10" fill="#111c2c" stroke="#334155"/>
+      <text x="16" y="22" fill="#c4b5fd" font-size="15" font-weight="700">Report the checked wave</text>
+      <text x="16" y="44" fill="#cbd5e1" font-size="14">Send any gaps or conflicts to the coordinator.</text>
+      <text x="16" y="62" fill="#cbd5e1" font-size="14">Return evidence. Recheck quota for the next wave.</text>
+    </g>
+  </g>
+</svg>

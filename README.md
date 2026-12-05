@@ -22,6 +22,26 @@ The diagram below summarizes how requests move through an owning domain hub,
 
 ![Magi — Routing and Verification Flow](assets/routing-overview.svg)
 
+In `v0.1.0`, callers enforce workflow rules. `magi pin` runs the in-process
+ledger demo, `magi quota` reports local quota and ranks candidates, and
+`magi route` prints a static topology. There is no live global enforcement daemon.
+
+### Casper topologies
+
+| Diagram | When to use it |
+| --- | --- |
+| [Hub](docs/diagrams/hub.svg) | Confirm project authority, select a route, or open a Focus Desk for a multi-turn sprint. |
+| [Neon](docs/diagrams/neon.svg) | Handle synthesis, policy & authoritative review/coordination. |
+| [Sol](docs/diagrams/sol.svg) | Coordinate waves, verify integration, and own approved delivery. |
+| [Luna](docs/diagrams/luna.svg) | Run independent shards in parallel within quota and host limits. |
+| [Codex](docs/diagrams/codex.svg) | Implement scoped changes and verify acceptance before delivery. |
+
+A Focus Desk delegates to role-matched workers and reviewers across providers,
+including Codex (Sol, Luna, Astra) and Antigravity (Neon, Opus, Sonnet).
+
+Each diagram summarizes its route. `magi route <name>` prints the Mermaid
+source from `graphs/`.
+
 ## Run from a checkout
 
 Use Go 1.27 or later for **Melchior** (`checkpin/`). Use Bun 1.3.14 for

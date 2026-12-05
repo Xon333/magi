@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Sol · Coordinate and integrate</title>
+  <desc id="desc">Confirm scope, coordinate bounded Luna waves within budget, and integrate verified returns. Consult Neon on material decisions and verify approved delivery.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.35"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 10 5 0 9Z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="302" rx="16" fill="#0f1724" stroke="#334155" stroke-width="2"/>
+  <rect x="2" y="2" width="896" height="300" rx="15" fill="url(#dots)"/>
+  <path d="M26 61H874" stroke="#334155"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="26" y="38" fill="#f8fafc" font-size="21" font-weight="700">Sol · Coordinate and integrate</text>
+    <text x="874" y="37" fill="#fbbf24" font-size="13" text-anchor="end" font-family="monospace">magi route sol</text>
+
+    <g fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M282 124H319"/>
+      <path d="M580 124H617"/>
+    </g>
+    <g fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)">
+      <path d="M380 171V202"/>
+      <path d="M748 171V202"/>
+    </g>
+
+    <g transform="translate(26 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Plan the work</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Confirm scope. For shards, pin</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">revision, roles and checks.</text>
+    </g>
+
+    <g transform="translate(324 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Run waves if needed</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Check quota and host capacity.</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">Use Luna and isolate writers.</text>
+    </g>
+
+    <g transform="translate(622 80)">
+      <rect width="252" height="88" rx="10" fill="#151f30" stroke="#334155"/>
+      <text x="16" y="27" fill="#f8fafc" font-size="17" font-weight="700">Integrate and report</text>
+      <text x="16" y="51" fill="#cbd5e1" font-size="14">Check scope, paths, coverage.</text>
+      <text x="16" y="70" fill="#cbd5e1" font-size="14">Verify any approved delivery.</text>
+    </g>
+
+    <g transform="translate(26 206)">
+      <rect width="412" height="76" rx="10" fill="#111c2c" stroke="#334155"/>
+      <text x="16" y="22" fill="#fbbf24" font-size="15" font-weight="700">Budget unavailable</text>
+      <text x="16" y="44" fill="#cbd5e1" font-size="14">Stop new starts and reconcile active work.</text>
+      <text x="16" y="62" fill="#cbd5e1" font-size="14">Resume when capacity returns, or report the blocker.</text>
+    </g>
+
+    <g transform="translate(462 206)">
+      <rect width="412" height="76" rx="10" fill="#111c2c" stroke="#334155"/>
+      <text x="16" y="22" fill="#fbbf24" font-size="15" font-weight="700">Material design or policy question</text>
+      <text x="16" y="44" fill="#cbd5e1" font-size="14">Ask Neon for a focused decision.</text>
+      <text x="16" y="62" fill="#cbd5e1" font-size="14">Apply that decision and verify the combined result.</text>
+    </g>
+  </g>
+</svg>

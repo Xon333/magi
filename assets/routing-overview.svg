@@ -63,10 +63,10 @@
     <text x="100" y="191" class="sans" font-size="10.5" fill="#94a3b8">Multi-turn sprint</text>
 
     <rect x="0" y="214" width="184" height="86" rx="10" fill="#131c2b" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 3"/>
-    <text x="16" y="238" class="sans" font-size="12.5" font-weight="600" fill="#e2e8f0">Focus Desk</text>
-    <text x="16" y="256" class="sans" font-size="11.5" fill="#94a3b8">Sol, Luna or Astra</text>
-    <text x="16" y="274" class="sans" font-size="11" fill="#64748b">PR / issue checkpoint</text>
-    <text x="16" y="289" class="sans" font-size="11" fill="#64748b">→ one receipt to hub</text>
+    <text x="16" y="233" class="sans" font-size="12.5" font-weight="600" fill="#e2e8f0">Focus Desk</text>
+    <text x="16" y="250" class="sans" font-size="11.5" fill="#94a3b8">Role-matched workers <tspan x="16" y="264">&amp; reviewers</tspan></text>
+    <text x="16" y="280" class="sans" font-size="11" fill="#64748b">PR / issue checkpoint</text>
+    <text x="16" y="293" class="sans" font-size="11" fill="#64748b">→ one receipt to hub</text>
   </g>
 
   <!-- Connector from Hub to Casper Routes -->
@@ -89,8 +89,8 @@
     <rect x="0" y="54" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
     <rect x="1" y="60" width="3.5" height="32" rx="1.75" fill="#38bdf8"/>
     <text x="16" y="73" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Neon</text>
-    <text x="16" y="89" class="sans" font-size="11" fill="#94a3b8">Design, synthesis &amp; policy calls</text>
-    <text x="334" y="80" text-anchor="end" class="mono" font-size="10.5" fill="#38bdf8">neon.mmd</text>
+    <text x="16" y="89" class="sans" font-size="11" fill="#94a3b8">Synthesis, policy &amp; authoritative review/coordination</text>
+    <text x="334" y="73" text-anchor="end" class="mono" font-size="10.5" fill="#38bdf8">neon.mmd</text>
 
     <!-- Lane 3: Luna -->
     <rect x="0" y="104" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
