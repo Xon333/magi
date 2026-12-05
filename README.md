@@ -1,18 +1,32 @@
 # Magi
 
-Magi provides an in-process Checkpin ledger, local quota reporting, and five
-static Mermaid routing examples.
+Magi is a three-core orchestration kit combining an in-process Checkpin
+approval ledger (**Melchior**), local T3 quota reading and ranking
+(**Balthasar**), and static routing topologies (**Casper**).
 
-| Command | Behavior |
-| --- | --- |
-| `magi pin` or `magi checkpin` | Run six synthetic Checkpin scenarios and print their results. |
-| `magi quota` | Read and rank quota for explicitly selected models on a local T3 server. |
-| `magi route` or `magi graph` | Print the Mermaid source for `hub`, `neon`, `sol`, `luna` or `codex`. |
+![Magi — Three-Core Orchestration Kit: Melchior (MAGI-01), Balthasar (MAGI-02), and Casper (MAGI-03)](assets/magi-triad.svg)
+
+## The Three Cores
+
+| Core | ID | Command | Package | Role |
+| --- | --- | --- | --- | --- |
+| **Melchior** | `MAGI-01` | `magi pin` / `magi checkpin` | [`checkpin/`](checkpin/README.md) | Approval-to-revision ledger binding verdicts and approvals to `(project, change, head, base)`. Runs six synthetic demo scenarios via the CLI. |
+| **Balthasar** | `MAGI-02` | `magi quota` | [`quota/`](quota/README.md) | Reads local T3 provider quota snapshots and ranks eligible instances (`ok`, `exhausted`, `unknown`) for selected models and pools. |
+| **Casper** | `MAGI-03` | `magi route` / `magi graph` | [`graphs/`](graphs/) | Static routing topologies (`hub`, `neon`, `sol`, `luna`, `codex`) printed as raw Mermaid source for inspection or tooling. |
+
+## Routing & Verification Overview
+
+The diagram below summarizes how requests move through an owning domain hub,
+**Casper's** route topologies, **Balthasar's** quota headroom gate, and
+**Melchior's** Checkpin ledger before settlement.
+
+![Magi — Routing and Verification Flow](assets/routing-overview.svg)
 
 ## Run from a checkout
 
-Use Go 1.27 or later for Checkpin. Use Bun 1.3.14 for the quota package. Live
-quota reads require Linux, a local T3 installation and `ss` from iproute2.
+Use Go 1.27 or later for **Melchior** (`checkpin/`). Use Bun 1.3.14 for
+**Balthasar** (`quota/`). Live quota reads require Linux, a local T3
+installation, and `ss` from iproute2.
 
 ~~~sh
 bun install --frozen-lockfile --ignore-scripts
@@ -21,25 +35,26 @@ bun install --frozen-lockfile --ignore-scripts
 ./bin/magi quota --model MODEL --json
 ~~~
 
-Replace `MODEL` with a slug your T3 provider lists. The [quota guide](quota/README.md)
-covers grants, pins and snapshots. The [Checkpin guide](checkpin/README.md)
-describes the ledger and the caller's responsibilities.
+Replace `MODEL` with a slug your T3 provider lists. See the
+[Checkpin guide](checkpin/README.md) for Melchior's ledger contract and refusal
+reasons, and the [quota guide](quota/README.md) for Balthasar's grants, pools,
+and JSONL snapshots.
 
-Run `./test.sh` on Linux with Go race support, Bun, and iproute2. It checks Go,
-quota, TypeScript, and the CLI with synthetic fixtures.
+Run `./test.sh` on Linux with Go race support, Bun, and iproute2. It verifies
+Go, quota tests, TypeScript, and the `bin/magi` CLI against synthetic fixtures.
 
-## Prepare a Git release
+## Releases
 
-The proposed first Git tag is `v0.1.0`, which matches the Bun package version.
-The package is private in Bun metadata. Releases use Git.
+The initial Git release is `v0.1.0`, matching the version in `package.json`.
+The Bun package is marked private; releases are distributed as tagged Git
+archives.
 
-Review the exact commit, tree and license with the repository owner before
-release. With approval, tag the reviewed commit and archive its tracked files.
+To cut or verify a release archive for a reviewed tag (for example `v0.1.0`):
 
 ~~~sh
 git archive --prefix=magi-0.1.0/ --format=tar.gz -o magi-0.1.0.tar.gz v0.1.0
 sha256sum magi-0.1.0.tar.gz
 ~~~
 
-Check the archive manifest against the reviewed tree. Unpack it in a clean
-directory and run `./test.sh` before distributing the archive and checksum.
+Check the archive manifest against the reviewed tree, unpack it in a clean
+directory, and run `./test.sh` before publishing the archive and checksum.

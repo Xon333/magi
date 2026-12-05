@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img" aria-labelledby="title desc">
+  <title id="title">Magi — Routing &amp; Verification Overview</title>
+  <desc id="desc">Left-to-right overview showing request intake into an Owning Domain Hub, Casper (MAGI-03) route selection across deterministic tools, Neon, Luna, Sol, Codex, and Focus Desk, alongside Balthasar (MAGI-02) quota checks and Melchior (MAGI-01) Checkpin ledger verification before settlement.</desc>
+  <defs>
+    <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111b"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+    <pattern id="dotGrid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.24"/>
+    </pattern>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer bounded dark-slate card -->
+  <rect x="1" y="1" width="958" height="410" rx="16" fill="url(#bgGrad2)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="408" rx="15" fill="url(#dotGrid2)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="sans" font-size="14.5" font-weight="700" fill="#f8fafc" letter-spacing="0.8">ROUTING &amp; VERIFICATION FLOW</text>
+  <text x="932" y="34" text-anchor="end" class="mono" font-size="11" fill="#64748b">Source topologies: graphs/*.mmd</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text x="28" y="72" class="mono" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1">1 · INTAKE &amp; HUB</text>
+  <text x="256" y="72" class="mono" font-size="10.5" font-weight="600" fill="#38bdf8" letter-spacing="1">2 · CASPER (MAGI-03) ROUTES</text>
+  <text x="652" y="72" class="mono" font-size="10.5" font-weight="600" fill="#94a3b8" letter-spacing="1">3 · CHECKS &amp; SETTLEMENT</text>
+
+  <!-- COLUMN 1: INTAKE & HUB -->
+  <g transform="translate(28, 86)">
+    <!-- Owner request -->
+    <rect x="0" y="0" width="184" height="54" rx="10" fill="#151f30" stroke="#293548" stroke-width="1.5"/>
+    <text x="16" y="24" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Owner Request</text>
+    <text x="16" y="42" class="sans" font-size="11.5" fill="#94a3b8">Resolve project &amp; scope</text>
+
+    <!-- Arrow down -->
+    <line x1="92" y1="54" x2="92" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+    <!-- Owning Domain Hub -->
+    <rect x="0" y="80" width="184" height="84" rx="10" fill="#162338" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="16" y="106" class="sans" font-size="13.5" font-weight="700" fill="#f8fafc">Owning Domain Hub</text>
+    <text x="16" y="126" class="sans" font-size="11.5" fill="#cbd5e1">Confirms authority or asks</text>
+    <text x="16" y="142" class="sans" font-size="11.5" fill="#cbd5e1">for missing decisions</text>
+    <text x="16" y="156" class="mono" font-size="10" fill="#38bdf8">hub.mmd</text>
+
+    <!-- Focus Desk branch -->
+    <line x1="92" y1="164" x2="92" y2="210" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
+    <text x="100" y="191" class="sans" font-size="10.5" fill="#94a3b8">Multi-turn sprint</text>
+
+    <rect x="0" y="214" width="184" height="86" rx="10" fill="#131c2b" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="16" y="238" class="sans" font-size="12.5" font-weight="600" fill="#e2e8f0">Focus Desk</text>
+    <text x="16" y="256" class="sans" font-size="11.5" fill="#94a3b8">Sol, Luna or Astra</text>
+    <text x="16" y="274" class="sans" font-size="11" fill="#64748b">PR / issue checkpoint</text>
+    <text x="16" y="289" class="sans" font-size="11" fill="#64748b">→ one receipt to hub</text>
+  </g>
+
+  <!-- Connector from Hub to Casper Routes -->
+  <path d="M 212 208 L 234 208 L 234 112 L 252 112" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrowSky)"/>
+  <path d="M 234 112 L 234 312 L 252 312" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrowSky)"/>
+  <line x1="234" y1="162" x2="252" y2="162" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrowSky)"/>
+  <line x1="234" y1="212" x2="252" y2="212" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrowSky)"/>
+  <line x1="234" y1="262" x2="252" y2="262" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrowSky)"/>
+
+  <!-- COLUMN 2: CASPER ROUTES (5 horizontal lanes) -->
+  <g transform="translate(256, 86)">
+    <!-- Lane 1: Deterministic Tool -->
+    <rect x="0" y="4" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
+    <rect x="1" y="10" width="3.5" height="32" rx="1.75" fill="#64748b"/>
+    <text x="16" y="23" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Deterministic Tool</text>
+    <text x="16" y="39" class="sans" font-size="11" fill="#94a3b8">Exact rule · direct execution</text>
+    <text x="334" y="30" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">direct</text>
+
+    <!-- Lane 2: Neon -->
+    <rect x="0" y="54" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
+    <rect x="1" y="60" width="3.5" height="32" rx="1.75" fill="#38bdf8"/>
+    <text x="16" y="73" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Neon</text>
+    <text x="16" y="89" class="sans" font-size="11" fill="#94a3b8">Design, synthesis &amp; policy calls</text>
+    <text x="334" y="80" text-anchor="end" class="mono" font-size="10.5" fill="#38bdf8">neon.mmd</text>
+
+    <!-- Lane 3: Luna -->
+    <rect x="0" y="104" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
+    <rect x="1" y="110" width="3.5" height="32" rx="1.75" fill="#a78bfa"/>
+    <text x="16" y="123" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Luna</text>
+    <text x="16" y="139" class="sans" font-size="11" fill="#94a3b8">Independent parallel shards &amp; fan-out</text>
+    <text x="334" y="130" text-anchor="end" class="mono" font-size="10.5" fill="#c4b5fd">luna.mmd</text>
+
+    <!-- Lane 4: Sol -->
+    <rect x="0" y="154" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
+    <rect x="1" y="160" width="3.5" height="32" rx="1.75" fill="#f59e0b"/>
+    <text x="16" y="173" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Sol</text>
+    <text x="16" y="189" class="sans" font-size="11" fill="#94a3b8">Integration, multi-step waves &amp; coordination</text>
+    <text x="334" y="180" text-anchor="end" class="mono" font-size="10.5" fill="#fbbf24">sol.mmd</text>
+
+    <!-- Lane 5: Codex -->
+    <rect x="0" y="204" width="348" height="44" rx="8" fill="#151f30" stroke="#263348" stroke-width="1.2"/>
+    <rect x="1" y="210" width="3.5" height="32" rx="1.75" fill="#10b981"/>
+    <text x="16" y="223" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Codex</text>
+    <text x="16" y="239" class="sans" font-size="11" fill="#94a3b8">Scoped implementation &amp; checks</text>
+    <text x="334" y="230" text-anchor="end" class="mono" font-size="10.5" fill="#34d399">codex.mmd</text>
+
+    <!-- Compact footer note under lanes -->
+    <rect x="0" y="260" width="348" height="40" rx="8" fill="#0f1726" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="284" class="mono" font-size="11" fill="#94a3b8">Print any topology:</text>
+    <text x="150" y="284" class="mono" font-size="11" font-weight="600" fill="#e2e8f0">./bin/magi route &lt;name&gt;</text>
+  </g>
+
+  <!-- Convergence lines from Casper Routes to Column 3 -->
+  <path d="M 604 112 L 626 112 L 626 345 L 648 345" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowSlate)"/>
+  <line x1="604" y1="162" x2="626" y2="162" stroke="#475569" stroke-width="1.4"/>
+  <line x1="604" y1="212" x2="626" y2="212" stroke="#475569" stroke-width="1.4"/>
+  <line x1="604" y1="262" x2="626" y2="262" stroke="#475569" stroke-width="1.4"/>
+  <line x1="604" y1="312" x2="626" y2="312" stroke="#475569" stroke-width="1.4"/>
+  <line x1="626" y1="134" x2="648" y2="134" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <line x1="626" y1="241" x2="648" y2="241" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowEmerald)"/>
+
+  <!-- COLUMN 3: BALTHASAR, MELCHIOR & SETTLEMENT -->
+  <g transform="translate(652, 86)">
+    <!-- Balthasar · MAGI-02 -->
+    <rect x="0" y="4" width="280" height="88" rx="10" fill="#151f30" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="16" y="26" class="mono" font-size="10.5" font-weight="600" fill="#fbbf24">BALTHASAR · MAGI-02</text>
+    <text x="16" y="46" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Quota Headroom Gate</text>
+    <text x="16" y="65" class="sans" font-size="11.5" fill="#cbd5e1">Rank local T3 instances; dispatch</text>
+    <text x="16" y="81" class="sans" font-size="11.5" fill="#cbd5e1">only when status is <tspan class="mono" fill="#fbbf24">ok</tspan></text>
+
+    <!-- Melchior · MAGI-01 -->
+    <rect x="0" y="106" width="280" height="98" rx="10" fill="#151f30" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="16" y="128" class="mono" font-size="10.5" font-weight="600" fill="#34d399">MELCHIOR · MAGI-01</text>
+    <text x="16" y="148" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Checkpin Approval Ledger</text>
+    <text x="16" y="168" class="mono" font-size="11" fill="#94a3b8">Begin → SetCurrent → Finish</text>
+    <text x="16" y="188" class="sans" font-size="11.5" fill="#cbd5e1">One final result per revision pair</text>
+
+    <!-- Verify & Settle -->
+    <rect x="0" y="218" width="280" height="82" rx="10" fill="#162338" stroke="#334155" stroke-width="1.5"/>
+    <text x="16" y="242" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Verify &amp; Settle</text>
+    <text x="16" y="262" class="sans" font-size="11.5" fill="#cbd5e1">Confirm delivery in owning hub,</text>
+    <text x="16" y="279" class="sans" font-size="11.5" fill="#cbd5e1">report once, and settle worker</text>
+  </g>
+</svg>
