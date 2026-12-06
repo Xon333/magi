@@ -1,0 +1,87 @@
+{
+  "schema": "magi.quota.v1",
+  "env": "local",
+  "pools": {
+    "primary": {
+      "model": "model-ready",
+      "status": "ok",
+      "recommendation": {
+        "providerInstanceId": "ready",
+        "driver": "codex",
+        "status": "available",
+        "observedAt": "2026-11-25T12:00:00.000Z",
+        "headroomPercent": 75,
+        "windows": [
+          {
+            "id": "weekly",
+            "kind": "weekly",
+            "label": "Weekly",
+            "remainingPercent": 75,
+            "resetsAt": "2026-11-25T13:00:00.000Z",
+            "resetsAtIso": "2026-11-25T13:00:00.000Z",
+            "resetsAtDisplay": "25 Nov 2026, 13:00:00 UTC"
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "providerInstanceId": "ready",
+          "driver": "codex",
+          "status": "available",
+          "observedAt": "2026-11-25T12:00:00.000Z",
+          "headroomPercent": 75,
+          "windows": [
+            {
+              "id": "weekly",
+              "kind": "weekly",
+              "label": "Weekly",
+              "remainingPercent": 75,
+              "resetsAt": "2026-11-25T13:00:00.000Z",
+              "resetsAtIso": "2026-11-25T13:00:00.000Z",
+              "resetsAtDisplay": "25 Nov 2026, 13:00:00 UTC"
+            }
+          ]
+        }
+      ]
+    },
+    "secondary": {
+      "model": "model-spent",
+      "status": "exhausted",
+      "recommendation": null,
+      "candidates": [
+        {
+          "providerInstanceId": "spent",
+          "driver": "codex",
+          "status": "exhausted",
+          "observedAt": "2026-11-25T12:00:00.000Z",
+          "headroomPercent": 0,
+          "windows": [
+            {
+              "id": "weekly",
+              "kind": "weekly",
+              "label": "Weekly",
+              "remainingPercent": 0,
+              "resetsAt": "2026-11-25T13:00:00.000Z",
+              "resetsAtIso": "2026-11-25T13:00:00.000Z",
+              "resetsAtDisplay": "25 Nov 2026, 13:00:00 UTC"
+            }
+          ]
+        }
+      ]
+    },
+    "fallback": {
+      "model": "model-missing",
+      "status": "unknown",
+      "reason": "snapshot-missing",
+      "recommendation": null,
+      "candidates": [
+        {
+          "providerInstanceId": "missing",
+          "driver": "codex",
+          "status": "unknown",
+          "reason": "snapshot-missing"
+        }
+      ]
+    }
+  }
+}

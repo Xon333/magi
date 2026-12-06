@@ -22,9 +22,9 @@ The diagram below summarizes how requests move through an owning domain hub,
 
 ![Magi — Routing and Verification Flow](assets/routing-overview.svg)
 
-In `v0.1.0`, callers enforce workflow rules. `magi pin` runs the in-process
-ledger demo, `magi quota` reports local quota and ranks candidates, and
-`magi route` prints a static topology. There is no live global enforcement daemon.
+Callers enforce workflow rules. `magi pin` runs the in-process ledger demo,
+`magi quota` reports local quota and ranks candidates, and `magi route` prints
+a static topology. The pin and quota commands offer versioned JSON with `--json`.
 
 ### Casper topologies
 
@@ -51,6 +51,7 @@ installation, and `ss` from iproute2.
 ~~~sh
 bun install --frozen-lockfile --ignore-scripts
 ./bin/magi pin
+./bin/magi pin --json
 ./bin/magi route hub
 ./bin/magi quota --model MODEL --json
 ~~~
@@ -65,9 +66,7 @@ Go, quota tests, TypeScript, and the `bin/magi` CLI against synthetic fixtures.
 
 ## Releases
 
-The initial Git release is `v0.1.0`, matching the version in `package.json`.
-The Bun package is marked private; releases are distributed as tagged Git
-archives.
+The initial Git release is `v0.1.0`. The Bun package remains marked private.
 
 To cut or verify a release archive for a reviewed tag (for example `v0.1.0`):
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -9,14 +10,66 @@ import (
 	"github.com/Xon333/magi/checkpin"
 )
 
-func main() {
-	run(os.Stdout)
+type decisionKey struct {
+	Project string `json:"project"`
+	Change  string `json:"change"`
+	Head    string `json:"head"`
+	Base    string `json:"base"`
 }
 
-func run(out io.Writer) {
+type decision struct {
+	Key    decisionKey     `json:"key"`
+	RunID  checkpin.RunID  `json:"runId"`
+	Status string          `json:"status"`
+	Seq    uint64          `json:"seq,omitempty,string"`
+	Reason checkpin.Reason `json:"reason,omitempty"`
+	Detail string          `json:"detail,omitempty"`
+}
+
+type scenario struct {
+	ID        int        `json:"id"`
+	Decisions []decision `json:"decisions"`
+}
+
+type demoReport struct {
+	Schema    string     `json:"schema"`
+	Mode      string     `json:"mode"`
+	Scenarios []scenario `json:"scenarios"`
+}
+
+func main() {
+	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+}
+
+func run(args []string, out, errOut io.Writer) int {
+	switch {
+	case len(args) == 0:
+		runDemo(out)
+	case len(args) == 1 && args[0] == "--json":
+		report := demoReport{Schema: "magi.pin.v1", Mode: "demo", Scenarios: runDemo(io.Discard)}
+		encoder := json.NewEncoder(out)
+		encoder.SetIndent("", "  ")
+		if err := encoder.Encode(report); err != nil {
+			fmt.Fprintln(errOut, "checkpin: could not write JSON:", err)
+			return 1
+		}
+	default:
+		fmt.Fprintln(errOut, "Usage: magi pin [--json]")
+		return 2
+	}
+	return 0
+}
+
+func runDemo(out io.Writer) []scenario {
 	ledger := checkpin.New()
+	var scenarios []scenario
 	final, refused, replayed := 0, 0, 0
 
+	startScenario := func(title string) {
+		id := len(scenarios) + 1
+		scenarios = append(scenarios, scenario{ID: id})
+		fmt.Fprintf(out, "\n[%d] %s\n", id, title)
+	}
 	begin := func(key checkpin.Comparison, id checkpin.RunID) checkpin.Request {
 		req, claimed, err := ledger.Begin(key, id)
 		must(err)
@@ -44,10 +97,14 @@ func run(out io.Writer) {
 		}
 		fmt.Fprintf(out, "  finish   run=%s  verdict=%s  approval=%-7s   -> ", req.RunID, verdictLabel, approvalLabel)
 		result, err := ledger.Finish(req, verdict, approval)
+		record := decision{Key: decisionKey(req.Key), RunID: req.RunID}
 		var refusal *checkpin.Error
 		switch {
 		case errors.As(err, &refusal):
 			refused++
+			record.Status = "refused"
+			record.Reason = refusal.Reason
+			record.Detail = refusal.Detail
 			fmt.Fprintf(out, "refused %s", refusal.Reason)
 			if refusal.Detail != "" {
 				fmt.Fprintf(out, " (%s)", refusal.Detail)
@@ -57,11 +114,17 @@ func run(out io.Writer) {
 			panic(err)
 		case result.Replayed:
 			replayed++
+			record.Status = "replayed"
+			record.Seq = result.Seq
 			fmt.Fprintf(out, "replayed seq=%d\n", result.Seq)
 		default:
 			final++
+			record.Status = "final"
+			record.Seq = result.Seq
 			fmt.Fprintf(out, "final seq=%d\n", result.Seq)
 		}
+		current := &scenarios[len(scenarios)-1]
+		current.Decisions = append(current.Decisions, record)
 	}
 	pass := func(req checkpin.Request) {
 		finish(req, req.Verdict(checkpin.Pass), req.Approve(true))
@@ -71,37 +134,38 @@ func run(out io.Writer) {
 	}
 
 	fmt.Fprintln(out, "checkpin example: in-memory ledger, caller-ordered events")
-	fmt.Fprintln(out, "\n[1] pass with approval")
+	startScenario("pass with approval")
 	pass(begin(comparison("41", "aaaaaaa"), "r1"))
 
-	fmt.Fprintln(out, "\n[2] stale base")
+	startScenario("stale base")
 	req := begin(comparison("42", "bbbbbbb"), "r1")
 	current := move(req.Key)
 	pass(req)
 	pass(begin(current, "r2"))
 
-	fmt.Fprintln(out, "\n[3] late verdict")
+	startScenario("late verdict")
 	old := begin(comparison("43", "ccccccc"), "r1")
 	req = begin(move(old.Key), "r2")
 	finish(req, old.Verdict(checkpin.Pass), req.Approve(true))
 	pass(req)
 
-	fmt.Fprintln(out, "\n[4] duplicate delivery and replay")
+	startScenario("duplicate delivery and replay")
 	req = begin(comparison("44", "ddddddd"), "r1")
 	begin(req.Key, "r2")
 	pass(checkpin.Request{Key: req.Key, RunID: "r2"})
 	pass(req)
 	pass(req)
 
-	fmt.Fprintln(out, "\n[5] rejected verdict")
+	startScenario("rejected verdict")
 	req = begin(comparison("45", "eeeeeee"), "r1")
 	finish(req, req.Verdict(checkpin.Fail), req.Approve(true))
 
-	fmt.Fprintln(out, "\n[6] missing approval")
+	startScenario("missing approval")
 	req = begin(comparison("46", "fffffff"), "r1")
 	finish(req, req.Verdict(checkpin.Pass), checkpin.Approval{})
 
-	fmt.Fprintf(out, "\nsummary: 6 scenarios, %d final, %d refused, %d replayed\n", final, refused, replayed)
+	fmt.Fprintf(out, "\nsummary: %d scenarios, %d final, %d refused, %d replayed\n", len(scenarios), final, refused, replayed)
+	return scenarios
 }
 
 func must(err error) {

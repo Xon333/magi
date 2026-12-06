@@ -154,13 +154,14 @@ function runQuota(...args: string[]) {
 }
 
 test("defaults to the same table as --all and keeps machine and model output", () => {
+  const envelope = { schema: "magi.quota.v1", env: "local" };
   const options = [
     "--pool", "example-gemini=" + GEMINI + ",antigravity",
     "--pool", "example-shared=" + SHARED,
     "--pool", "example-codex=" + CODEX + ",codex",
   ];
   expect(runQuota()).toContain("No quota pools configured");
-  expect(JSON.parse(runQuota("--json"))).toEqual({ env: "local", pools: {} });
+  expect(JSON.parse(runQuota("--json"))).toEqual({ ...envelope, pools: {} });
   const table = runQuota(...options);
   expect(table).toContain("example-gemini");
   expect(table).toContain("API reset (UTC)");
@@ -177,7 +178,7 @@ test("defaults to the same table as --all and keeps machine and model output", (
     candidates: [],
   };
   expect(JSON.parse(runQuota("--json", "--color", ...options))).toEqual({
-    env: "local",
+    ...envelope,
     pools: {
       "example-gemini": { model: GEMINI, ...unknown },
       "example-shared": { model: SHARED, ...unknown },
@@ -185,7 +186,7 @@ test("defaults to the same table as --all and keeps machine and model output", (
     },
   });
   expect(JSON.parse(runQuota("--model", SHARED, "--json"))).toEqual({
-    env: "local",
+    ...envelope,
     model: SHARED,
     ...unknown,
   });
@@ -209,6 +210,7 @@ test("appends timestamped snapshots while preserving quota JSON on stdout", () =
     for (const [index, output] of [all, model].entries()) {
       const { capturedAt, ...snapshot } = JSON.parse(lines[index]);
       expect(new Date(capturedAt).toISOString()).toBe(capturedAt);
+      expect(snapshot.schema).toBe("magi.quota.v1");
       expect(snapshot).toEqual(output);
       expect(output).not.toHaveProperty("capturedAt");
     }
