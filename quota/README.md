@@ -10,21 +10,30 @@ Replace `MODEL`, `OTHER_MODEL`, `INSTANCE` and `DRIVER` with values from
 your local T3 configuration.
 
 ~~~sh
-./bin/magi quota --model MODEL --json
+./bin/magi quota --env local --model MODEL --json
 ./bin/magi quota --model MODEL --instance INSTANCE --driver DRIVER --json
 ./bin/magi quota --pool primary=MODEL --pool secondary=OTHER_MODEL,DRIVER
+./bin/magi quota --help
 ~~~
+
+`--env local` selects the local T3 server. It is the default and the only
+supported environment. `--help` (or `-h`) prints usage and exits 0.
+
+Use `--route-alias PROVIDER_ORIGIN=SOURCE_ORIGIN` to map a verified provider
+origin to its CLIProxyAPI quota source when the origins differ. Both values
+must be HTTP(S) origins. The mapping applies to the model or pools in that call.
 
 Repeat `--pool NAME=MODEL[,DRIVER]` for as many named pools as you need.
 `--all` prints the configured pools, which is also the default without
 `--model`. No pools are configured by default. In JSON, a model lookup
 returns its result fields at the top level and a summary returns results
-under `pools`. Both report `env: "local"`.
+under `pools`. Both report `schema: "magi.quota.v1"` and `env: "local"`.
+With no configured pools, `pools` is an empty object.
 
-The exit code is 0 when Magi reports a result. Exit 0 does not grant
-permission to start work. Callers must inspect the `status` of each result.
-Only `ok` indicates eligible quota. Treat `unknown` and `exhausted` as
-ineligible.
+The exit code is 0 when Magi reports a result. Check each result's
+`status` before using the recommendation. An `ok` result recommends an
+eligible candidate. `exhausted` reports measured zero headroom. `unknown`
+includes a `reason` code for the missing or unverified reading.
 
 Invalid arguments exit 2. A failed snapshot write exits 1. Use `--json` for
 a single JSON value on stdout.

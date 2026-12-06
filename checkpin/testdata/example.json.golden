@@ -1,0 +1,150 @@
+{
+  "schema": "magi.pin.v1",
+  "mode": "demo",
+  "scenarios": [
+    {
+      "id": 1,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "41",
+            "head": "aaaaaaa",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "final",
+          "seq": "1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "42",
+            "head": "bbbbbbb",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "refused",
+          "reason": "stale_base",
+          "detail": "current base 2222222"
+        },
+        {
+          "key": {
+            "project": "example/app",
+            "change": "42",
+            "head": "bbbbbbb",
+            "base": "2222222"
+          },
+          "runId": "r2",
+          "status": "final",
+          "seq": "2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "43",
+            "head": "ccccccc",
+            "base": "2222222"
+          },
+          "runId": "r2",
+          "status": "refused",
+          "reason": "late_verdict",
+          "detail": "verdict for 1111111..ccccccc run=r1"
+        },
+        {
+          "key": {
+            "project": "example/app",
+            "change": "43",
+            "head": "ccccccc",
+            "base": "2222222"
+          },
+          "runId": "r2",
+          "status": "final",
+          "seq": "3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "44",
+            "head": "ddddddd",
+            "base": "1111111"
+          },
+          "runId": "r2",
+          "status": "refused",
+          "reason": "duplicate_run",
+          "detail": "first run=r1"
+        },
+        {
+          "key": {
+            "project": "example/app",
+            "change": "44",
+            "head": "ddddddd",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "final",
+          "seq": "4"
+        },
+        {
+          "key": {
+            "project": "example/app",
+            "change": "44",
+            "head": "ddddddd",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "replayed",
+          "seq": "4"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "45",
+            "head": "eeeeeee",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "refused",
+          "reason": "rejected_verdict",
+          "detail": "outcome fail"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "decisions": [
+        {
+          "key": {
+            "project": "example/app",
+            "change": "46",
+            "head": "fffffff",
+            "base": "1111111"
+          },
+          "runId": "r1",
+          "status": "refused",
+          "reason": "approval_missing"
+        }
+      ]
+    }
+  ]
+}

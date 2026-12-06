@@ -23,16 +23,21 @@ kit_dir=$(CDPATH='' cd -P -- "$(dirname -- "$command_path")/.." && pwd -P)
 
 usage() {
   printf '%s\n' \
-    'Usage: magi pin | quota [OPTIONS] | route {hub|neon|sol|luna|codex}' \
+    'Usage: magi pin [--json] | quota [OPTIONS] | route {hub|neon|sol|luna|codex}' \
     '  pin, checkpin   Run the synthetic Checkpin demo' \
     '  route, graph    Print a static Mermaid example'
 }
 
 case "${1:-}" in
   pin|checkpin)
-    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    shift
+    case "$#" in
+      0) ;;
+      1) [ "$1" = --json ] || { usage >&2; exit 2; } ;;
+      *) usage >&2; exit 2 ;;
+    esac
     cd "$kit_dir"
-    GOWORK=off GOTOOLCHAIN=local exec go run ./checkpin/cmd/example
+    GOWORK=off GOTOOLCHAIN=local exec go run ./checkpin/cmd/example "$@"
     ;;
   route|graph)
     [ "$#" -eq 2 ] || { usage >&2; exit 2; }

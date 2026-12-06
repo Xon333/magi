@@ -25,6 +25,13 @@ check_cli() {
     for alias in pin checkpin; do
         GOTOOLCHAIN=invalid "$command_path" "$alias" > "$scratch/output"
         cmp "$kit_dir/checkpin/testdata/example.golden" "$scratch/output"
+        GOTOOLCHAIN=invalid "$command_path" "$alias" --json > "$scratch/output"
+        cmp "$kit_dir/checkpin/testdata/example.json.golden" "$scratch/output"
+        code=0
+        "$command_path" "$alias" --json extra > "$scratch/output" 2> "$scratch/error" || code=$?
+        test "$code" -eq 2
+        test ! -s "$scratch/output"
+        test -s "$scratch/error"
     done
     for graph in hub neon sol luna codex; do
         for alias in route graph; do
@@ -39,7 +46,7 @@ check_cli() {
         test ! -s "$scratch/output"
     done
     output=$(T3CODE_HOME=/dev/null XDG_STATE_HOME=/dev/null "$command_path" quota --model gpt-example --json)
-    test "$output" = '{"env":"local","model":"gpt-example","status":"unknown","reason":"t3-unavailable","recommendation":null,"candidates":[]}'
+    test "$output" = '{"schema":"magi.quota.v1","env":"local","model":"gpt-example","status":"unknown","reason":"t3-unavailable","recommendation":null,"candidates":[]}'
     printf 'CLI smoke passed for %s\n' "$2"
 }
 

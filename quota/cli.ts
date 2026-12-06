@@ -164,10 +164,11 @@ async function main() {
 
   const [result] = results;
   if (request.json) {
+    const envelope = { schema: "magi.quota.v1", env: request.env };
     const output = request.model
-      ? { env: request.env, model: request.model, ...quotaResultJson(result, timeZone) }
+      ? { ...envelope, model: request.model, ...quotaResultJson(result, timeZone) }
       : {
-          env: request.env,
+          ...envelope,
           pools: Object.fromEntries(
             request.poolNames.map((name, index) => [
               name,
