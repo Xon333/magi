@@ -1,7 +1,26 @@
 {
   "name": "@xon333/magi",
-  "version": "0.2.0",
-  "private": true,
+  "version": "0.2.1",
+  "description": "Deterministic control-plane triad for agent fleets: checkpin, quota, and route",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xon333/magi.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin/",
+    "quota/",
+    "checkpin/",
+    "graphs/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "PROVENANCE.md",
+    "go.mod"
+  ],
   "bin": {
     "magi": "./bin/magi"
   },
