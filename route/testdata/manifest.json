@@ -1,0 +1,42 @@
+{
+  "defaultEnvironment": "host-a",
+  "hubs": {
+    "coordination": {
+      "project": "desk",
+      "pin": "Dispatch desk",
+      "pinAliases": ["Dispatch desk (renamed)"]
+    }
+  },
+  "projects": {
+    "app": {
+      "id": "project-app",
+      "path": "/workspace/app",
+      "repository": "github.com/sample/app",
+      "environment": "host-b"
+    },
+    "desk": {
+      "id": "project-desk",
+      "path": "/workspace/desk",
+      "repository": null
+    },
+    "docs": {
+      "id": "project-docs",
+      "path": "/workspace/docs",
+      "repository": "github.com/sample/docs",
+      "hub": "coordination"
+    }
+  },
+  "repositories": [
+    {
+      "project": "app",
+      "repository": "github.com/sample/app",
+      "hub": "coordination",
+      "checkoutAlias": "github.com/sample/app-old",
+      "checkoutAliasIsProjectIdentity": true
+    },
+    {
+      "project": "docs",
+      "repository": "github.com/sample/docs"
+    }
+  ]
+}

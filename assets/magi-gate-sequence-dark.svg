@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 364" role="img" aria-labelledby="title">
+  <title id="title">Example gate sequence from route validation to settlement</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#667990" stroke-width="1.25"/>
+    </marker>
+    <marker id="stop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#ff7b72" stroke-width="1.25"/>
+    </marker>
+  </defs>
+  <rect width="920" height="364" fill="#0d1117"/>
+  <text x="12" y="31" fill="#a1abb7" font-size="12" class="mono" font-weight="700">EXAMPLE GATE SEQUENCE</text>
+  <path d="M12 45L908 45" fill="none" stroke="#303b4b"/>
+  <rect x="12" y="66" width="222" height="164" rx="7" fill="#0f141c" stroke="#303b4b"/>
+  <path d="M20 67L226 67" fill="none" stroke="#58a6ff"/>
+  <text x="28" y="93" fill="#58a6ff" font-size="12" class="mono" font-weight="700">CASPER</text>
+  <text x="28" y="117" fill="#e6edf3" font-size="16" font-weight="700">Validate dispatch</text>
+  <text x="28" y="141" fill="#a1abb7" font-size="12">Check project, repo and host.</text>
+  <text x="28" y="159" fill="#a1abb7" font-size="12">Verify root and active hub pin.</text>
+  <path d="M28 174L218 174" fill="none" stroke="#303b4b"/>
+  <text x="28" y="195" fill="#58a6ff" font-size="12" class="mono" font-weight="700">allow → route</text>
+  <text x="28" y="214" fill="#a1abb7" font-size="11" class="mono">magi.route.v1</text>
+  <path d="M234 148L266 148" fill="none" stroke="#667990" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M123 230L123 265" fill="none" stroke="#ff7b72" stroke-dasharray="4 4" stroke-width="1.4" marker-end="url(#stop)"/>
+  <rect x="12" y="270" width="222" height="82" rx="7" fill="#261a21" stroke="#ff7b72"/>
+  <text x="28" y="295" fill="#ff7b72" font-size="11" class="mono" font-weight="700">REFUSE</text>
+  <text x="28" y="316" fill="#e6edf3" font-size="12">Wrong host, hub or root.</text>
+  <text x="28" y="334" fill="#e6edf3" font-size="12">Enforce blocks. Shadow reports.</text>
+  <rect x="272" y="66" width="222" height="164" rx="7" fill="#0f141c" stroke="#303b4b"/>
+  <path d="M280 67L486 67" fill="none" stroke="#e0aa37"/>
+  <text x="288" y="93" fill="#e0aa37" font-size="12" class="mono" font-weight="700">BALTHASAR</text>
+  <text x="288" y="117" fill="#e6edf3" font-size="16" font-weight="700">Check headroom</text>
+  <text x="288" y="141" fill="#a1abb7" font-size="12">Read quota and reset windows.</text>
+  <text x="288" y="159" fill="#a1abb7" font-size="12">Rank eligible instances.</text>
+  <path d="M288 174L478 174" fill="none" stroke="#303b4b"/>
+  <text x="288" y="195" fill="#e0aa37" font-size="12" class="mono" font-weight="700">ok → recommendation</text>
+  <text x="288" y="214" fill="#a1abb7" font-size="11" class="mono">magi.quota.v1</text>
+  <path d="M494 148L526 148" fill="none" stroke="#667990" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M383 230L383 265" fill="none" stroke="#ff7b72" stroke-dasharray="4 4" stroke-width="1.4" marker-end="url(#stop)"/>
+  <rect x="272" y="270" width="222" height="82" rx="7" fill="#261a21" stroke="#ff7b72"/>
+  <text x="288" y="295" fill="#ff7b72" font-size="11" class="mono" font-weight="700">DEFER / HALT</text>
+  <text x="288" y="316" fill="#e6edf3" font-size="12">Exhausted or unknown.</text>
+  <text x="288" y="334" fill="#e6edf3" font-size="12">Wait for a known reset.</text>
+  <rect x="532" y="66" width="222" height="164" rx="7" fill="#0f141c" stroke="#303b4b"/>
+  <path d="M540 67L746 67" fill="none" stroke="#3fb950"/>
+  <text x="548" y="93" fill="#3fb950" font-size="12" class="mono" font-weight="700">MELCHIOR</text>
+  <text x="548" y="117" fill="#e6edf3" font-size="16" font-weight="700">Pin verdict</text>
+  <text x="548" y="141" fill="#a1abb7" font-size="12">Claim and check the revision.</text>
+  <text x="548" y="159" fill="#a1abb7" font-size="12">Supply verdict and approval.</text>
+  <path d="M548 174L738 174" fill="none" stroke="#303b4b"/>
+  <text x="548" y="195" fill="#3fb950" font-size="12" class="mono" font-weight="700">final or replayed</text>
+  <text x="548" y="214" fill="#a1abb7" font-size="11" class="mono">Checkpin ledger</text>
+  <path d="M754 148L786 148" fill="none" stroke="#667990" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M643 230L643 265" fill="none" stroke="#ff7b72" stroke-dasharray="4 4" stroke-width="1.4" marker-end="url(#stop)"/>
+  <rect x="532" y="270" width="222" height="82" rx="7" fill="#261a21" stroke="#ff7b72"/>
+  <text x="548" y="295" fill="#ff7b72" font-size="11" class="mono" font-weight="700">REFUSE</text>
+  <text x="548" y="316" fill="#e6edf3" font-size="12">Stale revision or late verdict.</text>
+  <text x="548" y="334" fill="#e6edf3" font-size="12">Check the current revision.</text>
+  <rect x="792" y="66" width="116" height="164" rx="7" fill="#131922" stroke="#667990"/>
+  <text x="806" y="124" fill="#a1abb7" font-size="11" class="mono" font-weight="700">CALLER</text>
+  <text x="806" y="148" fill="#e6edf3" font-size="16" font-weight="700">Settle</text>
+  <text x="806" y="169" fill="#a1abb7" font-size="12">Merge or</text>
+  <text x="806" y="187" fill="#a1abb7" font-size="12">report</text>
+</svg>

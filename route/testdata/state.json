@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "id": "project-app",
+      "workspaceRoot": "/workspace/app",
+      "environment": "host-b",
+      "repositoryIdentity": { "canonicalKey": "github.com/sample/app" },
+      "worktreePaths": ["/worktrees/app/feature"]
+    },
+    {
+      "id": "project-desk",
+      "workspaceRoot": "/workspace/desk",
+      "environment": "host-a"
+    }
+  ],
+  "threads": [
+    {
+      "threadId": "thread-desk",
+      "projectId": "project-desk",
+      "title": "Dispatch desk",
+      "environment": "host-a",
+      "pinned": true,
+      "settled": false
+    }
+  ]
+}

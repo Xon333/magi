@@ -1,6 +1,6 @@
 {
   "name": "@xon333/magi",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Deterministic control-plane triad for agent fleets: checkpin, quota, and route",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,8 @@
   "files": [
     "bin/",
     "quota/",
+    "route/",
+    "docs/",
     "checkpin/",
     "graphs/",
     "assets/",
@@ -28,10 +30,14 @@
     "./quota": {
       "types": "./quota/index.ts",
       "bun": "./quota/index.ts"
+    },
+    "./route": {
+      "types": "./route/index.ts",
+      "bun": "./route/index.ts"
     }
   },
   "scripts": {
-    "test": "bun test quota",
+    "test": "bun test quota route",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

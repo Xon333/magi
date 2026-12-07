@@ -25,7 +25,8 @@ usage() {
   printf '%s\n' \
     'Usage: magi pin [--json] | quota [OPTIONS] | route {hub|neon|sol|luna|codex}' \
     '  pin, checkpin   Run the synthetic Checkpin demo' \
-    '  route, graph    Print a static Mermaid example'
+    '  route, graph    Print a static Mermaid example' \
+    '  route validate  Check a dispatch target against a manifest and live state'
 }
 
 case "${1:-}" in
@@ -40,6 +41,10 @@ case "${1:-}" in
     GOWORK=off GOTOOLCHAIN=local exec go run ./checkpin/cmd/example "$@"
     ;;
   route|graph)
+    if [ "${2:-}" = validate ]; then
+      shift 2
+      exec bun run "$kit_dir/route/cli.ts" "$@"
+    fi
     [ "$#" -eq 2 ] || { usage >&2; exit 2; }
     case "$2" in
       hub|neon|sol|luna|codex) exec cat "$kit_dir/graphs/$2.mmd" ;;

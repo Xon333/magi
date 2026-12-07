@@ -1,0 +1,6 @@
+{
+  "project": "project-app",
+  "repository": "Sample/App",
+  "environment": "host-b",
+  "path": "/workspace/app"
+}
