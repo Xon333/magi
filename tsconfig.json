@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node", "bun"]
   },
-  "include": ["quota/*.ts"]
+  "include": ["quota/*.ts", "route/*.ts", "scripts/*.ts"]
 }

@@ -8,14 +8,14 @@ export GOWORK=off GOPROXY=off GOTOOLCHAIN=local
 go vet ./...
 go test -race -count=20 ./...
 bun install --frozen-lockfile --ignore-scripts
-bun test quota
+bun run test
 bun run typecheck
 
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/magi fixtures.XXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 spaced="$scratch/package with spaces"
 mkdir "$spaced" "$scratch/foreign directory"
-cp -R bin checkpin go.mod graphs quota "$spaced/"
+cp -R bin checkpin go.mod graphs quota route "$spaced/"
 ln -s "$kit_dir/node_modules" "$spaced/node_modules"
 ln -s "$kit_dir/bin/magi" "$scratch/foreign directory/magi linked"
 ln -s '../package with spaces/bin/magi' "$scratch/foreign directory/magi spaced link"
@@ -40,6 +40,11 @@ check_cli() {
         done
     done
     for alias in route graph; do
+        "$command_path" "$alias" validate --json \
+            --manifest "$kit_dir/route/testdata/manifest.json" \
+            --state "$kit_dir/route/testdata/state.json" \
+            --target "$kit_dir/route/testdata/target.json" > "$scratch/output"
+        cmp "$kit_dir/route/testdata/allow.json" "$scratch/output"
         code=0
         "$command_path" "$alias" ../README.md > "$scratch/output" 2> "$scratch/error" || code=$?
         test "$code" -eq 2

@@ -1,79 +1,72 @@
 # Magi
 
-Magi is a three-core orchestration kit combining an in-process Checkpin
-approval ledger (**Melchior**), local T3 quota reading and ranking
-(**Balthasar**), and static routing topologies (**Casper**).
+Magi gives agent orchestrators and CI three checks. Validate where a task can
+run, find provider quota for it, and bind approval to the revisions reviewed.
 
-![Magi — Three-Core Orchestration Kit: Melchior (MAGI-01), Balthasar (MAGI-02), and Casper (MAGI-03)](assets/magi-triad.svg)
+## Install and run
 
-## The Three Cores
+```sh
+bun add @xon333/magi
+bun run magi pin --json
+bun run magi quota --model MODEL --json
+bun run magi route validate --manifest manifest.json --state state.json --target target.json --json
+```
 
-| Core | ID | Command | Package | Role |
-| --- | --- | --- | --- | --- |
-| **Melchior** | `MAGI-01` | `magi pin` / `magi checkpin` | [`checkpin/`](checkpin/README.md) | Approval-to-revision ledger binding verdicts and approvals to `(project, change, head, base)`. Runs six synthetic demo scenarios via the CLI. |
-| **Balthasar** | `MAGI-02` | `magi quota` | [`quota/`](quota/README.md) | Reads local T3 provider quota snapshots and ranks eligible instances (`ok`, `exhausted`, `unknown`) for selected models and pools. |
-| **Casper** | `MAGI-03` | `magi route` / `magi graph` | [`graphs/`](graphs/) | Static routing topologies (`hub`, `neon`, `sol`, `luna`, `codex`) printed as raw Mermaid source for inspection or tooling. |
+The pin command runs a synthetic demo and needs Go 1.27 or later. For quota,
+replace `MODEL` with a slug from your local T3 configuration. Live quota reads
+need Linux, T3 and `ss` from iproute2. For routing, start with the
+[example input files](route/testdata/).
 
-## Routing & Verification Overview
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/magi-architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/magi-architecture-light.svg">
+  <img src="assets/magi-architecture-light.svg" alt="Magi's approval ledger, quota lookup and route validator take caller inputs and return decisions.">
+</picture>
 
-The diagram below summarizes how requests move through an owning domain hub,
-**Casper's** route topologies, **Balthasar's** quota headroom gate, and
-**Melchior's** Checkpin ledger before settlement.
+## Core reference
 
-![Magi — Routing and Verification Flow](assets/routing-overview.svg)
+| Core | JSON contract | Guide | Use |
+| --- | --- | --- | --- |
+| Melchior | [`magi.pin.v1`](docs/contracts.md#magipinv1) | [Checkpin](checkpin/README.md) | Bind a final verdict and approval to a project, change, head and base. The CLI shows six demo scenarios. |
+| Balthasar | [`magi.quota.v1`](docs/contracts.md#magiquotav1) | [Quota](quota/README.md) | Read local T3 quota and rank eligible provider instances. |
+| Casper | [`magi.route.v1`](docs/contracts.md#magiroutev1) | [Route](route/README.md) | Match a proposed dispatch to the manifest, live project registration and active hub pin. |
 
-Callers enforce workflow rules. `magi pin` runs the in-process ledger demo,
-`magi quota` reports local quota and ranks candidates, and `magi route` prints
-a static topology. The pin and quota commands offer versioned JSON with `--json`.
+Read the [JSON contracts](docs/contracts.md) before consuming CLI output.
+The caller uses those results to decide whether to dispatch or settle work.
 
-### Casper topologies
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/magi-gate-sequence-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/magi-gate-sequence-light.svg">
+  <img src="assets/magi-gate-sequence-light.svg" alt="An example sequence checks dispatch, quota and approval before the caller settles the work.">
+</picture>
 
-| Diagram | When to use it |
+### Casper static topologies
+
+Run `magi route <hub|neon|sol|luna|codex>` to print the named Mermaid example.
+`magi graph <name>` is an alias.
+
+| Example | What it shows |
 | --- | --- |
-| [Hub](docs/diagrams/hub.svg) | Confirm project authority, select a route, or open a Focus Desk for a multi-turn sprint. |
-| [Neon](docs/diagrams/neon.svg) | Handle synthesis, policy & authoritative review/coordination. |
-| [Sol](docs/diagrams/sol.svg) | Coordinate waves, verify integration, and own approved delivery. |
-| [Luna](docs/diagrams/luna.svg) | Run independent shards in parallel within quota and host limits. |
-| [Codex](docs/diagrams/codex.svg) | Implement scoped changes and verify acceptance before delivery. |
+| [`hub`](graphs/hub.mmd) | Identify the owning hub and choose a route. |
+| [`neon`](graphs/neon.mmd) | Coordinate planning, policy and review. |
+| [`sol`](graphs/sol.mmd) | Integrate work and verify delivery. |
+| [`luna`](graphs/luna.mmd) | Run independent work in parallel. |
+| [`codex`](graphs/codex.mmd) | Implement and verify a scoped change. |
 
-A Focus Desk delegates to role-matched workers and reviewers across providers,
-including Codex (Sol, Luna, Astra) and Antigravity (Neon, Opus, Sonnet).
+## Non-goals
 
-Each diagram summarizes its route. `magi route <name>` prints the Mermaid
-source from `graphs/`.
+- No background daemon. The caller runs each check on demand.
+- No stored credentials. Live quota reads use the caller's existing local setup.
+- No merge side effects. The caller owns dispatch, approval verification and merges.
 
-## Run from a checkout
+## Development
 
-Use Go 1.27 or later for **Melchior** (`checkpin/`). Use Bun 1.3.14 for
-**Balthasar** (`quota/`). Live quota reads require Linux, a local T3
-installation, and `ss` from iproute2.
-
-~~~sh
-bun install --frozen-lockfile --ignore-scripts
-./bin/magi pin
-./bin/magi pin --json
-./bin/magi route hub
-./bin/magi quota --model MODEL --json
-~~~
-
-Replace `MODEL` with a slug your T3 provider lists. See the
-[Checkpin guide](checkpin/README.md) for Melchior's ledger contract and refusal
-reasons, and the [quota guide](quota/README.md) for Balthasar's grants, pools,
-and JSONL snapshots.
-
-Run `./test.sh` on Linux with Go race support, Bun, and iproute2. It verifies
-Go, quota tests, TypeScript, and the `bin/magi` CLI against synthetic fixtures.
+Run `./test.sh` on Linux with Go race support and Bun 1.3.14. It checks Go,
+Bun, TypeScript and the CLI. Run `bun run scripts/gen-diagrams.ts` to rebuild
+the four README diagrams.
 
 ## Releases
 
-The initial Git release is `v0.1.0`. The Bun package remains marked private.
-
-To cut or verify a release archive for a reviewed tag (for example `v0.1.0`):
-
-~~~sh
-git archive --prefix=magi-0.1.0/ --format=tar.gz -o magi-0.1.0.tar.gz v0.1.0
-sha256sum magi-0.1.0.tar.gz
-~~~
-
-Check the archive manifest against the reviewed tree, unpack it in a clean
-directory, and run `./test.sh` before publishing the archive and checksum.
+[`@xon333/magi`](https://www.npmjs.com/package/@xon333/magi) is public on npm.
+[GitHub releases](https://github.com/Xon333/magi/releases) provide tagged source
+archives.
